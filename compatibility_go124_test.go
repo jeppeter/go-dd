@@ -6,7 +6,7 @@ package dd_test
 import (
 	"testing"
 
-	"github.com/Code-Hex/dd"
+	"github.com/jeppeter/go-dd"
 )
 
 type boxAlias[T any] = genericBox[T]

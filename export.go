@@ -1,6 +1,7 @@
 package dd
 
 import (
+	"fmt"
 	"io"
 	"reflect"
 	"strings"
@@ -84,7 +85,17 @@ func WithUintFormat(mode UintFormat) OptionFunc {
 func WithListBreakLineSize(typ interface{}, size int) OptionFunc {
 	return func(o *options) {
 		tmp := reflect.TypeOf(typ)
-		o.listGroupingSize[tmp] = size
+		tmps := fmt.Sprintf("%v", tmp)
+		o.listGroupingSize[tmps] = size
+	}
+}
+
+// WithListBreakLineSize is an option to specify the number of elements to break lines
+// when dumped a listing (slice, array) of a given type.
+// The number must be more than 1 otherwise treats as 1.
+func WithListBreakLineSizeString(typs string, size int) OptionFunc {
+	return func(o *options) {
+		o.listGroupingSize[typs] = size
 	}
 }
 

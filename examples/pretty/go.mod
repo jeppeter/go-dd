@@ -1,3 +1,3 @@
-module github.com/Code-Hex/dd/examples/pretty
+module github.com/jeppeter/go-dd/examples/pretty
 
 go 1.18

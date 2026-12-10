@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Code-Hex/dd"
-	"github.com/Code-Hex/dd/df"
+	"github.com/jeppeter/go-dd"
+	"github.com/jeppeter/go-dd/df"
 )
 
 func TestWithBigFloatRoundTrip(t *testing.T) {
@@ -35,7 +35,7 @@ func TestWithBigFloatRoundTrip(t *testing.T) {
 	// Generate values and check emitted expressions in separate programs so the
 	// test verifies the public output as compilable, executable Go source.
 	var source strings.Builder
-	source.WriteString("package main\nimport (\"fmt\"; \"math\"; \"math/big\"; \"github.com/Code-Hex/dd\"; \"github.com/Code-Hex/dd/df\")\nfunc main() {\n")
+	source.WriteString("package main\nimport (\"fmt\"; \"math\"; \"math/big\"; \"github.com/jeppeter/go-dd\"; \"github.com/jeppeter/go-dd/df\")\nfunc main() {\n")
 	for _, value := range cases {
 		fmt.Fprintf(&source, "fmt.Printf(\"%%s\\n---\\n\", dd.Dump(%s, df.WithBigFloat()))\n", value)
 	}

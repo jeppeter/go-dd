@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Code-Hex/dd"
+	"github.com/jeppeter/go-dd"
 )
 
 func TestGo126NewExpression(t *testing.T) {

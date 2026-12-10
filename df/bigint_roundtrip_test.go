@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Code-Hex/dd"
-	"github.com/Code-Hex/dd/df"
+	"github.com/jeppeter/go-dd"
+	"github.com/jeppeter/go-dd/df"
 )
 
 func TestBigIntRoundTrip(t *testing.T) {

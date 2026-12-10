@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/Code-Hex/dd"
+	"github.com/jeppeter/go-dd"
 )
 
 type genericBox[T any] struct{ Value T }

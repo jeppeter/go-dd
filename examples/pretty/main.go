@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/Code-Hex/dd"
-	"github.com/Code-Hex/dd/p"
 	"github.com/alecthomas/chroma/styles"
+	"github.com/jeppeter/go-dd"
+	"github.com/jeppeter/go-dd/p"
 )
 
 func main() {

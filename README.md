@@ -1,11 +1,11 @@
-# dd [![test](https://github.com/Code-Hex/dd/actions/workflows/test.yml/badge.svg)](https://github.com/Code-Hex/dd/actions/workflows/test.yml) [![Go Reference](https://pkg.go.dev/badge/github.com/Code-Hex/dd.svg)](https://pkg.go.dev/github.com/Code-Hex/dd)
+# dd [![test](https://github.com/jeppeter/go-dd/actions/workflows/test.yml/badge.svg)](https://github.com/jeppeter/go-dd/actions/workflows/test.yml) [![Go Reference](https://pkg.go.dev/badge/github.com/jeppeter/go-dd.svg)](https://pkg.go.dev/github.com/jeppeter/go-dd)
 
 `dd` dumps Go data structures as valid syntax in Go.
 
 - ✅ Simple API
 - ✅ Support Go 1.16 ~ (available generics!)
 - ✅ Customizable dump format each types
-  - Available some options in [`df`](https://github.com/Code-Hex/dd/blob/main/df/df.go) package
+  - Available some options in [`df`](https://github.com/jeppeter/go-dd/blob/main/df/df.go) package
 - ✅ Support pretty print
   - You can use any color theme you like.
 
@@ -25,7 +25,7 @@ In some cases, we want to use these data structures as test data. None of them o
 Add this import line to the file you're working in:
 
 ```go
-import "github.com/Code-Hex/dd"
+import "github.com/jeppeter/go-dd"
 ```
 
 and just call `Dump` function.
@@ -99,7 +99,7 @@ performance guarantees. Reproduce with
 Add this import line to the file you're working in:
 
 ```go
-import "github.com/Code-Hex/dd/p"
+import "github.com/jeppeter/go-dd/p"
 ```
 
 and just call `p.P`
@@ -117,16 +117,16 @@ func main() {
 
 <img width="530" alt="color.png" src="https://user-images.githubusercontent.com/6500104/159877754-976b2d48-7b58-493f-8ff7-589b782d690a.png">
 
-You can read [examples/pretty/main.go](https://github.com/Code-Hex/dd/blob/main/examples/pretty/main.go). If you want to adopt a color theme of your own choice, the following links will help you: [pkg.go.dev/github.com/alecthomas/chroma/styles](https://pkg.go.dev/github.com/alecthomas/chroma/styles).
+You can read [examples/pretty/main.go](https://github.com/jeppeter/go-dd/blob/main/examples/pretty/main.go). If you want to adopt a color theme of your own choice, the following links will help you: [pkg.go.dev/github.com/alecthomas/chroma/styles](https://pkg.go.dev/github.com/alecthomas/chroma/styles).
 
 ## Customize the format
 
 `WithDumpFunc` option helps you if you want to customize the format for each type. This option works as code using Generics for 1.18 and above, otherwise it uses reflect.
 
-Several wrapper options using this option are provided in the [`df`](https://github.com/Code-Hex/dd/blob/main/df/df.go) package.
+Several wrapper options using this option are provided in the [`df`](https://github.com/jeppeter/go-dd/blob/main/df/df.go) package.
 
 ```go
-import "github.com/Code-Hex/dd/df"
+import "github.com/jeppeter/go-dd/df"
 ```
 
 and call `Dump` function with options within the package.

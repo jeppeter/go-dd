@@ -13,7 +13,7 @@ import (
 	"testing"
 	"unsafe"
 
-	"github.com/Code-Hex/dd"
+	"github.com/jeppeter/go-dd"
 )
 
 const (

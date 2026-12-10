@@ -10,8 +10,8 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/Code-Hex/dd"
 	"github.com/google/go-cmp/cmp"
+	"github.com/jeppeter/go-dd"
 )
 
 //go:generate go run cmd/wantdumper/main.go
@@ -83,11 +83,11 @@ func TestComplex(t *testing.T) {
 // 2022-03-20
 // goos: darwin
 // goarch: arm64
-// pkg: github.com/Code-Hex/dd
+// pkg: github.com/jeppeter/go-dd
 // BenchmarkComplex/simple-8         	   45826	     25505 ns/op	   18303 B/op	     405 allocs/op
 // BenchmarkComplex/twitter-search-adaptive-8         	      25	  47194118 ns/op	45719134 B/op	  243727 allocs/op
 // PASS
-// ok  	github.com/Code-Hex/dd	3.076s
+// ok  	github.com/jeppeter/go-dd	3.076s
 
 func BenchmarkComplex(b *testing.B) {
 	entries, err := makeEntries()

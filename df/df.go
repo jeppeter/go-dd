@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Code-Hex/dd"
+	"github.com/jeppeter/go-dd"
 )
 
 // WithRichBytes is a wrapper of WithDumpFunc for []byte and []uint8.

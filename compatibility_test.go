@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Code-Hex/dd"
+	"github.com/jeppeter/go-dd"
 )
 
 // Check generated expressions with the type checker, not just the parser.

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Code-Hex/dd"
+	"github.com/jeppeter/go-dd"
 )
 
 func TestGo123Iterators(t *testing.T) {

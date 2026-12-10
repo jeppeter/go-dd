@@ -9,8 +9,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/Code-Hex/dd/internal/sort"
 	"github.com/google/go-cmp/cmp"
+	"github.com/jeppeter/go-dd/internal/sort"
 )
 
 func TestSortKeys(t *testing.T) {

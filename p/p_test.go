@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Code-Hex/dd"
-	"github.com/Code-Hex/dd/p"
 	"github.com/alecthomas/chroma"
 	"github.com/alecthomas/chroma/formatters"
+	"github.com/jeppeter/go-dd"
+	"github.com/jeppeter/go-dd/p"
 )
 
 type limitedWriter struct {

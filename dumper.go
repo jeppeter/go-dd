@@ -9,7 +9,7 @@ import (
 	"text/tabwriter"
 	"unicode/utf8"
 
-	"github.com/Code-Hex/dd/internal/sort"
+	"github.com/jeppeter/go-dd/internal/sort"
 )
 
 type dumpFunc func(reflect.Value, Writer)
@@ -20,7 +20,7 @@ type options struct {
 	indentSize       int
 	uintFormat       UintFormat
 	convertibleTypes map[reflect.Type]dumpFunc
-	listGroupingSize map[reflect.Type]int
+	listGroupingSize map[string]int
 }
 
 func newDefaultOptions() *options {
@@ -29,7 +29,7 @@ func newDefaultOptions() *options {
 		indentSize:       2,
 		uintFormat:       DecimalUint,
 		convertibleTypes: map[reflect.Type]dumpFunc{},
-		listGroupingSize: map[reflect.Type]int{},
+		listGroupingSize: map[string]int{},
 	}
 }
 
@@ -52,7 +52,7 @@ type dumper struct {
 	omitEmptyFields  bool
 	uintFormat       UintFormat
 	convertibleTypes map[reflect.Type]dumpFunc
-	listGroupingSize map[reflect.Type]int
+	listGroupingSize map[string]int
 }
 
 func newDataDumper(w io.Writer, obj interface{}, optFuncs ...OptionFunc) *dumper {
@@ -391,8 +391,9 @@ func (d *dumper) writeArray() {
 func (d *dumper) writeList() {
 	d.writeBlock(func() {
 		typ := d.value.Type().Elem()
+		typs := fmt.Sprintf("%v", typ)
 		size := 1
-		if s, ok := d.listGroupingSize[typ]; ok && s > 1 {
+		if s, ok := d.listGroupingSize[typs]; ok && s > 1 {
 			size = s
 		}
 		var breakLine bool
