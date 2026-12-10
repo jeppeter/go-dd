@@ -63,6 +63,13 @@ func WithOmitEmptyFields() OptionFunc {
 	}
 }
 
+// WithMaxDepth default -1 >= 0 will give the maxdepth limits
+func WithMaxDepth(maxdepth int) OptionFunc {
+	return func(o *options) {
+		o.maxdepth = maxdepth
+	}
+}
+
 // WithIndent adjust indent nested in any blocks.
 // default is 2 spaces.
 func WithIndent(indent int) OptionFunc {

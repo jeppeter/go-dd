@@ -19,8 +19,9 @@ type options struct {
 	omitEmptyFields  bool
 	indentSize       int
 	uintFormat       UintFormat
-	convertibleTypes map[reflect.Type]dumpFunc
+	convertibleTypes map[string]dumpFunc
 	listGroupingSize map[string]int
+	maxdepth         int
 }
 
 func newDefaultOptions() *options {
@@ -28,8 +29,9 @@ func newDefaultOptions() *options {
 		exportedOnly:     false,
 		indentSize:       2,
 		uintFormat:       DecimalUint,
-		convertibleTypes: map[reflect.Type]dumpFunc{},
+		convertibleTypes: map[string]dumpFunc{},
 		listGroupingSize: map[string]int{},
+		maxdepth:         -1,
 	}
 }
 
@@ -51,8 +53,9 @@ type dumper struct {
 	exportedOnly     bool
 	omitEmptyFields  bool
 	uintFormat       UintFormat
-	convertibleTypes map[reflect.Type]dumpFunc
+	convertibleTypes map[string]dumpFunc
 	listGroupingSize map[string]int
+	maxdepth         int
 }
 
 func newDataDumper(w io.Writer, obj interface{}, optFuncs ...OptionFunc) *dumper {
@@ -72,6 +75,7 @@ func newDataDumper(w io.Writer, obj interface{}, optFuncs ...OptionFunc) *dumper
 		exportedOnly:  opts.exportedOnly, omitEmptyFields: opts.omitEmptyFields,
 		uintFormat: opts.uintFormat, convertibleTypes: opts.convertibleTypes,
 		listGroupingSize: opts.listGroupingSize,
+		maxdepth:         opts.maxdepth,
 	}
 }
 
@@ -110,7 +114,8 @@ func (d *dumper) build() *dumper {
 		return d
 	}
 
-	convertFunc, ok := d.convertibleTypes[d.value.Type()]
+	typs := fmt.Sprintf("%v", d.value.Type())
+	convertFunc, ok := d.convertibleTypes[typs]
 	if ok {
 		d.withTabs(func() { convertFunc(d.value, &dumpWriter{d}) })
 		return d
@@ -518,6 +523,10 @@ func (d *dumper) writeVisitedPointer() (func(), bool) {
 }
 
 func (d *dumper) writeBlock(f func()) {
+	if d.maxdepth > 0 && d.maxdepth < d.depth {
+		d.writeRaw(" compressed...")
+		return
+	}
 	d.writeRaw("{\n")
 	if d.err != nil {
 		return
@@ -610,6 +619,10 @@ var _ Writer = (*dumpWriter)(nil)
 
 func (d *dumpWriter) Write(s string) { d.dumper.writeRaw(s) }
 func (d *dumpWriter) WriteBlock(s string) {
+	if d.dumper.maxdepth > 0 && d.dumper.maxdepth < d.dumper.depth {
+		d.dumper.writeRaw(" compressed...")
+		return
+	}
 	d.dumper.writeRaw("{\n")
 	d.dumper.depth++
 	for s != "" && d.dumper.err == nil {

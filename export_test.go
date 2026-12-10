@@ -677,3 +677,31 @@ func TestUnexportedField(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+type x3 struct {
+	bbss string
+}
+
+type xc struct {
+	xv x3
+}
+
+type bb struct {
+	xw xc
+}
+
+type mstruct struct {
+	cc int
+	b2 bb
+}
+
+func TestMaxdepth(t *testing.T) {
+	/*now to compress with 3 */
+	value := mstruct{}
+	got := dd.Dump(value, dd.WithMaxDepth(3))
+	ngot := dd.Dump(value, dd.WithMaxDepth(2))
+	if ngot == got {
+		t.Fatalf("ngot\n%s\ngot\n%s\n not compressed", ngot, got)
+	}
+	return
+}

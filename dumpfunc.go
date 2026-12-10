@@ -3,6 +3,7 @@
 
 package dd
 
+import "fmt"
 import "reflect"
 
 // DumpFunc is a function to dump you specified custom format.
@@ -28,7 +29,32 @@ func WithDumpFunc(f interface{}) OptionFunc {
 		panic("the second parameter must be implemented interface Writer")
 	}
 	return func(o *options) {
-		o.convertibleTypes[p0] = dumpFunc(func(rv reflect.Value, w Writer) {
+		p0s := fmt.Sprintf("%v", p0)
+		o.convertibleTypes[p0s] = dumpFunc(func(rv reflect.Value, w Writer) {
+			frv.Call([]reflect.Value{rv, reflect.ValueOf(w)})
+		})
+	}
+}
+
+// WithDumpFunc is an option to add function for customize specified type dump string.
+// want function f like "func(string, Writer)"
+func WithDumpFuncString(typs string, f interface{}) OptionFunc {
+	frv := reflect.ValueOf(f)
+	typ := frv.Type()
+	if typ.Kind() != reflect.Func {
+		panic("f must be function")
+	}
+	numIn := typ.NumIn()
+	if numIn != 2 {
+		panic("f must be the number of parameter is 2")
+	}
+	p0 := typ.In(0)
+	p1 := typ.In(1)
+	if !p1.Implements(typeWriter) {
+		panic("the second parameter must be implemented interface Writer")
+	}
+	return func(o *options) {
+		o.convertibleTypes[typs] = dumpFunc(func(rv reflect.Value, w Writer) {
 			frv.Call([]reflect.Value{rv, reflect.ValueOf(w)})
 		})
 	}
