@@ -12,6 +12,10 @@ import (
 	"github.com/jeppeter/go-dd/internal/sort"
 )
 
+const (
+	compressed_expr = "compressed..."
+)
+
 type dumpFunc func(reflect.Value, Writer)
 
 type options struct {
@@ -524,7 +528,8 @@ func (d *dumper) writeVisitedPointer() (func(), bool) {
 
 func (d *dumper) writeBlock(f func()) {
 	if d.maxdepth > 0 && d.maxdepth < d.depth {
-		d.writeRaw(" compressed...")
+		outs := fmt.Sprintf(" %s", compressed_expr)
+		d.writeRaw(outs)
 		return
 	}
 	d.writeRaw("{\n")
@@ -620,7 +625,8 @@ var _ Writer = (*dumpWriter)(nil)
 func (d *dumpWriter) Write(s string) { d.dumper.writeRaw(s) }
 func (d *dumpWriter) WriteBlock(s string) {
 	if d.dumper.maxdepth > 0 && d.dumper.maxdepth < d.dumper.depth {
-		d.dumper.writeRaw(" compressed...")
+		outs := fmt.Sprintf(" %s", compressed_expr)
+		d.dumper.writeRaw(outs)
 		return
 	}
 	d.dumper.writeRaw("{\n")

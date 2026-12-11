@@ -8,6 +8,7 @@ import (
 	"mime/multipart"
 	"net/http"
 	"net/textproto"
+	"regexp"
 	"strconv"
 	"strings"
 	"testing"
@@ -695,13 +696,31 @@ type mstruct struct {
 	b2 bb
 }
 
+const (
+	compressed_expr_reg = "compressed\\.\\.\\."
+)
+
 func TestMaxdepth(t *testing.T) {
 	/*now to compress with 3 */
+	var reg *regexp.Regexp
+
+	reg = regexp.MustCompile(compressed_expr_reg)
+
 	value := mstruct{}
 	got := dd.Dump(value, dd.WithMaxDepth(3))
 	ngot := dd.Dump(value, dd.WithMaxDepth(2))
 	if ngot == got {
 		t.Fatalf("ngot\n%s\ngot\n%s\n not compressed", ngot, got)
 	}
+	m := reg.FindStringSubmatch(got)
+	if len(m) > 0 {
+		t.Fatalf("got must not get %s\n%s", compressed_expr_reg, got)
+	}
+
+	m = reg.FindStringSubmatch(ngot)
+	if len(m) == 0 {
+		t.Fatalf("ngot must has %s\n%s", compressed_expr_reg, ngot)
+	}
+
 	return
 }
